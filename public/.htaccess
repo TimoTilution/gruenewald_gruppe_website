@@ -19,33 +19,33 @@ RewriteEngine On
 # the mapping here avoids redirect chains and prevents Mittwald's domain-level
 # forwarding from concatenating paths without a separating slash.
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^leistungsspektrum/badsanierung/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/badsanierung/ [R=302,L,NE]
+RewriteRule ^leistungsspektrum/badsanierung/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/badsanierung/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^leistungsspektrum/generalunternehmer-ausbau/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/generalunternehmer/ [R=302,L,NE]
+RewriteRule ^leistungsspektrum/generalunternehmer-ausbau/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/generalunternehmer/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^leistungsspektrum/aussengestaltung/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/aussengestaltung/ [R=302,L,NE]
+RewriteRule ^leistungsspektrum/aussengestaltung/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/aussengestaltung/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^leistungsspektrum/haus-wohnungssanierung/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/haus-wohnsanierung/ [R=302,L,NE]
+RewriteRule ^leistungsspektrum/haus-wohnungssanierung/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/haus-wohnsanierung/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^(?:leistungsspektrum|ueberuns)/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/ [R=302,L,NE]
+RewriteRule ^(?:leistungsspektrum|ueberuns)/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^referenzen/badsanierung/sanierung_toilette-uni/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/referenzen/badsanierung/ [R=302,L,NE]
+RewriteRule ^referenzen/badsanierung/sanierung_toilette-uni/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/referenzen/badsanierung/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^referenzen/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/referenzen/ [R=302,L,NE]
+RewriteRule ^referenzen/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/referenzen/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^kontakt/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/kontakt/ [R=302,L,NE]
+RewriteRule ^kontakt/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/kontakt/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^badkostenrechner/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/badsanierung/ [R=302,L,NE]
+RewriteRule ^badkostenrechner/?$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/leistungen/badsanierung/ [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^impressum/?$ https://www.gruenewald-gruppe.de/impressum/?zurueck=%2Fgruenewaldgmbh [R=302,L,NE]
+RewriteRule ^impressum/?$ https://www.gruenewald-gruppe.de/impressum/?zurueck=/gruenewaldgmbh [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^datenschutzerklaerung/?$ https://www.gruenewald-gruppe.de/datenschutz/?zurueck=%2Fgruenewaldgmbh [R=302,L,NE]
+RewriteRule ^datenschutzerklaerung/?$ https://www.gruenewald-gruppe.de/datenschutz/?zurueck=/gruenewaldgmbh [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
-RewriteRule ^$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/ [R=302,L,NE]
+RewriteRule ^$ https://www.gruenewald-gruppe.de/gruenewaldgmbh/ [R=301,L,NE]
 
 # Unknown legacy paths fall back to the GmbH landing page instead of creating
-# invalid paths below /gruenewaldgmbh/. This remains temporary (302) until the
-# known redirects have been verified in production, then all rules become 301.
+# invalid paths below /gruenewaldgmbh/. This stays temporary so an unknown
+# legacy URL can still be given a more specific destination later.
 RewriteCond %{HTTP_HOST} ^(?:www\.)?gruenewaldgmbh\.de$ [NC]
 RewriteRule ^ https://www.gruenewald-gruppe.de/gruenewaldgmbh/ [R=302,L,NE]
 
