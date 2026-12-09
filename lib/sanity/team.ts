@@ -53,6 +53,7 @@ type SanityTeamMember = {
     sortOrder?: number;
   };
   sortOrder?: number;
+  groupSortOrder?: number;
   imageAlt?: string;
   photo?: unknown;
   legacyImagePath?: string;
@@ -257,6 +258,26 @@ function bySortAndLabel(
   );
 }
 
+function getMemberSortOrder(
+  member: SanityTeamMember,
+  variant: "tilution" | "clay" | "group" | "verwaltung",
+) {
+  return variant === "group"
+    ? member.groupSortOrder ?? member.sortOrder
+    : member.sortOrder;
+}
+
+function compareMembers(
+  left: SanityTeamMember,
+  right: SanityTeamMember,
+  variant: "tilution" | "clay" | "group" | "verwaltung",
+) {
+  return bySortAndLabel(
+    { sortOrder: getMemberSortOrder(left, variant), name: left.name },
+    { sortOrder: getMemberSortOrder(right, variant), name: right.name },
+  );
+}
+
 export async function getCmsTeamData(
   variant: "tilution" | "clay" | "group" | "verwaltung",
 ): Promise<CmsTeamData | null> {
@@ -313,7 +334,7 @@ export async function getCmsTeamData(
 
     const uniqueMembers = Array.from(
       relevantMembers
-        .sort((left, right) => bySortAndLabel(left, right))
+        .sort((left, right) => compareMembers(left, right, variant))
         .reduce((membersByKey, member) => {
           const categoryId = getCategoryId(member, variant);
           const companyScope = variant === "group" ? "group" : member.company?.slug;
@@ -390,7 +411,7 @@ export async function getCmsTeamData(
           .map(({ id, label }) => ({ id, label }));
 
     const members = uniqueMembers
-      .sort((left, right) => bySortAndLabel(left, right))
+      .sort((left, right) => compareMembers(left, right, variant))
       .map<CmsTeamMember>((member) => {
         const name = cleanText(member.name) ?? "";
         const personKey = normalizeKey(name);

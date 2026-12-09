@@ -16,6 +16,7 @@ export const visibleTeamMembersQuery = `*[_type == "teamMember" && isVisible != 
   groupDepartment,
   "groupDepartmentRef": groupDepartmentRef->{title, "slug": slug.current, sortOrder},
   sortOrder,
+  groupSortOrder,
   imageAlt,
   photo,
   legacyImagePath,

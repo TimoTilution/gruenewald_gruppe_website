@@ -45,17 +45,38 @@ export const teamMemberType = defineType({
     defineField({name: 'imageAlt', title: 'Alternativtext Foto', description: 'Zum Beispiel: „Max Mustermann, Projektleitung“.', type: 'string', validation: (Rule) => Rule.required().warning('Bitte einen Alternativtext ergänzen.')}),
     defineField({name: 'legacyImagePath', title: 'Interner alter Bildpfad', type: 'string', readOnly: true, hidden: true}),
     defineField({name: 'isVisible', title: 'Sichtbar', type: 'boolean', initialValue: true}),
-    defineField({name: 'sortOrder', title: 'Reihenfolge', type: 'number'}),
+    defineField({
+      name: 'sortOrder',
+      title: 'Reihenfolge im Unternehmensbereich',
+      description: 'Position innerhalb des oben gewählten Team-Bereichs. Die Nummerierung beginnt in jedem Bereich wieder bei 1.',
+      type: 'number',
+      validation: (Rule) => Rule.integer().min(1),
+    }),
+    defineField({
+      name: 'groupSortOrder',
+      title: 'Reihenfolge im Bereich der Gruppenseite',
+      description: 'Position innerhalb des gewählten Gruppen-Team-Bereichs. Leer lassen, um die Reihenfolge der Unternehmensseite zu übernehmen.',
+      type: 'number',
+      validation: (Rule) => Rule.integer().min(1),
+    }),
   ],
   preview: {
     select: {title: 'name', subtitle: 'role', media: 'photo'},
   },
   orderings: [
     {
-      title: 'Reihenfolge',
+      title: 'Reihenfolge Unternehmensseite',
       name: 'sortOrderAsc',
       by: [
         {field: 'sortOrder', direction: 'asc'},
+        {field: 'name', direction: 'asc'},
+      ],
+    },
+    {
+      title: 'Reihenfolge Gruppenseite',
+      name: 'groupSortOrderAsc',
+      by: [
+        {field: 'groupSortOrder', direction: 'asc'},
         {field: 'name', direction: 'asc'},
       ],
     },
